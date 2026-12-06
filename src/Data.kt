@@ -88,6 +88,9 @@ class AppPrefs(context: Context) {
     val item = listOf(surah, from, to, seconds, fileName).joinToString(":")
     p.edit().putString("recitation_sessions", (listOf(item) + recitationSessions()).take(20).joinToString(";")).apply()
   }
+  fun removeRecitationSession(entry: String) {
+    p.edit().putString("recitation_sessions", recitationSessions().filterNot { it == entry }.joinToString(";")).apply()
+  }
 
 
   fun completedLearningIds(section: String): Set<Int> = p.getStringSet("learning_done_" + section, emptySet())
@@ -96,6 +99,32 @@ class AppPrefs(context: Context) {
     val values = completedLearningIds(section).toMutableSet()
     if (completed) values.add(id) else values.remove(id)
     p.edit().putStringSet("learning_done_" + section, values.map { it.toString() }.toSet()).apply()
+  }
+
+  fun quizAttempts(): Int = p.getInt("quiz_attempts", 0)
+  fun quizBestScore(): Int = p.getInt("quiz_best_score", 0)
+  fun quizLastScore(): Int = p.getInt("quiz_last_score", 0)
+  fun saveQuizResult(score: Int, total: Int) {
+    val safeTotal = total.coerceAtLeast(0)
+    val safeScore = score.coerceIn(0, safeTotal)
+    p.edit()
+      .putInt("quiz_attempts", quizAttempts() + 1)
+      .putInt("quiz_best_score", maxOf(quizBestScore(), safeScore))
+      .putInt("quiz_last_score", safeScore)
+      .putInt("quiz_last_total", safeTotal)
+      .apply()
+  }
+  fun quizLastTotal(): Int = p.getInt("quiz_last_total", 0)
+  fun saveQuizMistakes(items: List<String>) {
+    val encoded = org.json.JSONArray().apply { items.take(25).forEach { put(it) } }.toString()
+    p.edit().putString("quiz_last_mistakes", encoded).apply()
+  }
+  fun quizLastMistakes(): List<String> {
+    val raw = p.getString("quiz_last_mistakes", "[]") ?: "[]"
+    return try {
+      val array = org.json.JSONArray(raw)
+      (0 until array.length()).mapNotNull { array.optString(it).takeIf { value -> value.isNotBlank() } }
+    } catch (_: Exception) { emptyList() }
   }
 
   fun tasbihCount(): Int = p.getInt("tasbih_count", 0)
