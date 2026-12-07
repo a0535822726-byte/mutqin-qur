@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
@@ -69,6 +70,16 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun HamdanApp() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("hamdan_settings", android.content.Context.MODE_PRIVATE) }
+    var favoriteUrls by remember {
+        mutableStateOf(prefs.getStringSet("favorite_urls", emptySet())?.toSet() ?: emptySet())
+    }
+    fun toggleFavorite(url: String) {
+        val updated = if (url in favoriteUrls) favoriteUrls - url else favoriteUrls + url
+        favoriteUrls = updated
+        prefs.edit().putStringSet("favorite_urls", updated).apply()
+    }
     var tab by remember { mutableStateOf("الرئيسية") }
     var selectedGrade by remember { mutableStateOf<String?>(null) }
     var query by remember { mutableStateOf("") }
@@ -107,9 +118,9 @@ fun HamdanApp() {
                 Header()
                 when (tab) {
                     "الرئيسية" -> HomeScreen(grades) { selectedGrade = it; tab = "الكتب" }
-                    "الكتب" -> BooksScreen(grades, selectedGrade, query, { query = it }) { selectedGrade = it }
-                    "المفضلة" -> EmptyScreen("المفضلة", "ستظهر هنا الكتب التي تضيفها للمفضلة.")
-                    else -> EmptyScreen("التنزيلات", "ستظهر هنا الكتب المحفوظة للعمل دون إنترنت.")
+                    "الكتب" -> BooksScreen(grades, selectedGrade, query, favoriteUrls, { query = it }, { selectedGrade = it }, ::toggleFavorite)
+                    "المفضلة" -> FavoritesScreen(favoriteUrls, ::toggleFavorite)
+                    else -> DownloadsScreen()
                 }
             }
         }
@@ -153,7 +164,7 @@ private fun HomeScreen(grades: List<String>, onGrade: (String) -> Unit) {
 }
 
 @Composable
-private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: String, onQuery: (String) -> Unit, onGrade: (String) -> Unit) {
+private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: String, favoriteUrls: Set<String>, onQuery: (String) -> Unit, onGrade: (String) -> Unit, onToggleFavorite: (String) -> Unit) {
     val context = LocalContext.current
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         OutlinedTextField(
@@ -183,11 +194,20 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         shape = RoundedCornerShape(14.dp)
                     ) {
-                        Column(Modifier.padding(14.dp)) {
-                            Text(book.title, color = Ink, fontWeight = FontWeight.Bold)
-                            Text("${book.grade} • ${book.subject}" + if (book.pages > 0) " • ${book.pages} صفحة" else "", color = Muted, fontSize = 12.sp)
-                            Spacer(Modifier.height(6.dp))
-                            Text("فتح صفحة الكتاب ومصدره", color = Blue, fontSize = 13.sp)
+                        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(book.title, color = Ink, fontWeight = FontWeight.Bold)
+                                Text("${book.grade} • ${book.subject}" + if (book.pages > 0) " • ${book.pages} صفحة" else "", color = Muted, fontSize = 12.sp)
+                                Spacer(Modifier.height(6.dp))
+                                Text("فتح صفحة الكتاب ومصدره", color = Blue, fontSize = 13.sp)
+                            }
+                            IconButton(onClick = { onToggleFavorite(book.sourceUrl) }) {
+                                Icon(
+                                    if (book.sourceUrl in favoriteUrls) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                    contentDescription = "تبديل المفضلة",
+                                    tint = if (book.sourceUrl in favoriteUrls) Color(0xFFDC2626) else Muted
+                                )
+                            }
                         }
                     }
                 }
@@ -203,6 +223,44 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
             }
         }
     }
+}
+
+
+@Composable
+private fun FavoritesScreen(favoriteUrls: Set<String>, onToggleFavorite: (String) -> Unit) {
+    val context = LocalContext.current
+    val savedBooks = verifiedAdenBooks.filter { it.sourceUrl in favoriteUrls }
+    if (savedBooks.isEmpty()) {
+        EmptyScreen("المفضلة", "لم تضف أي كتاب بعد. افتح تبويب الكتب واضغط علامة القلب بجانب الكتاب.")
+    } else {
+        LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(savedBooks) { book ->
+                Card(
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(book.sourceUrl)))
+                    },
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(book.title, color = Ink, fontWeight = FontWeight.Bold)
+                            Text("${book.grade} • ${book.subject}", color = Muted, fontSize = 12.sp)
+                            Text("فتح صفحة المصدر", color = Blue, fontSize = 13.sp)
+                        }
+                        IconButton(onClick = { onToggleFavorite(book.sourceUrl) }) {
+                            Icon(Icons.Default.Favorite, contentDescription = "إزالة من المفضلة", tint = Color(0xFFDC2626))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DownloadsScreen() {
+    EmptyScreen("التنزيلات غير متاحة بعد", "المصادر الحالية صفحات ويب وليست روابط PDF مباشرة. لن نعرض زر تنزيل وهمياً. ستضاف التنزيلات عندما تتوفر ملفات PDF موثوقة قابلة للحفظ.")
 }
 
 @Composable
