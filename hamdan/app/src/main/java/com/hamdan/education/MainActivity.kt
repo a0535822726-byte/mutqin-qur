@@ -46,9 +46,10 @@ private val verifiedAdenBooks = listOf(
     VerifiedBook("السيرة – الترم الثاني", "الثاني الثانوي", "التربية الإسلامية", 58, "https://yembooks.com/item/sira-part-2-grade-11-aden"),
     VerifiedBook("الإيمان", "الثاني الثانوي", "التربية الإسلامية", 94, "https://yembooks.com/item/iman-grade-11-aden"),
     VerifiedBook("الحديث والفقه – الجزء الثاني", "الثاني الثانوي", "التربية الإسلامية", 106, "https://yembooks.com/item/hadith-fiqh-part-2-grade-11-aden"),
-    VerifiedBook("الأدب والنصوص والنقد", "الثالث الثانوي", "اللغة العربية", 220, "https://yembooks.com/item/literature-grade-12-aden"),
-    VerifiedBook("النحو والصرف", "الثالث الثانوي", "اللغة العربية", 205, "https://yembooks.com/item/grammar-grade-12-aden"),
+    VerifiedBook("القرآن الكريم وعلومه – الجزء الأول", "الثاني الثانوي", "القرآن الكريم", 114, "https://yembooks.com/item/quran-part-1-grade-11-aden"),
     VerifiedBook("السيرة", "الثالث الثانوي", "التربية الإسلامية", 75, "https://yembooks.com/item/seerah-grade-12-aden"),
+    VerifiedBook("الحديث والفقه", "الثالث الثانوي", "التربية الإسلامية", 186, "https://yembooks.com/item/hadith-fiqh-grade-12-aden"),
+    VerifiedBook("الإيمان", "الثالث الثانوي", "التربية الإسلامية", 0, "https://yembooks.com/item/iman-grade-12-aden"),
     VerifiedBook("القرآن الكريم", "الثالث الثانوي", "القرآن الكريم", 189, "https://yembooks.com/item/quran-grade-12-aden")
 )
 
