@@ -8,6 +8,8 @@ import android.graphics.pdf.PdfRenderer
 import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.view.Gravity
+import android.view.GestureDetector
+import android.view.MotionEvent
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
@@ -61,6 +63,29 @@ class PdfReaderActivity : Activity() {
         root.addView(toolbar, LinearLayout.LayoutParams(-1, -2))
         root.addView(pageImage, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
+
+        val pageGestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(event: MotionEvent): Boolean = true
+
+            override fun onFling(
+                start: MotionEvent?,
+                end: MotionEvent,
+                velocityX: Float,
+                velocityY: Float
+            ): Boolean {
+                if (start == null) return false
+                val distanceX = end.x - start.x
+                val distanceY = end.y - start.y
+                if (kotlin.math.abs(distanceX) > 90 &&
+                    kotlin.math.abs(distanceX) > kotlin.math.abs(distanceY) * 1.2f
+                ) {
+                    if (distanceX < 0) showPage(pageIndex + 1) else showPage(pageIndex - 1)
+                    return true
+                }
+                return false
+            }
+        })
+        pageImage.setOnTouchListener { _, event -> pageGestures.onTouchEvent(event) }
 
         try {
             val downloadId = intent.getLongExtra(EXTRA_DOWNLOAD_ID, -1L)
