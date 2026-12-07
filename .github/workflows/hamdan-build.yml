@@ -1,4 +1,5 @@
 name: Build Hamdan Android APK
+# Rebuild catalog after textbook updates
 on:
   workflow_dispatch:
   push:
