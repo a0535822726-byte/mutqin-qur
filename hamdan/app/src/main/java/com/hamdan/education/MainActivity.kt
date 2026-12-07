@@ -3,6 +3,9 @@ package com.hamdan.education
 import android.os.Bundle
 import android.content.Intent
 import android.net.Uri
+import android.app.DownloadManager
+import android.os.Environment
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.ui.platform.LocalContext
@@ -43,12 +46,16 @@ private data class VerifiedBook(
 )
 
 private val verifiedAdenBooks = listOf(
-    VerifiedBook("القرآن الكريم وعلومه والتربية الإسلامية – الجزء الأول", "الأول الأساسي", "التربية الإسلامية", 98, "https://www.yemenbooks.com/2025/07/Book-Holy-Quran-And-Islamic-Education-Part-One-First-Grade-Yemen.html"),
-    VerifiedBook("القرآن الكريم وعلومه والتربية الإسلامية – الجزء الثاني", "الأول الأساسي", "التربية الإسلامية", 112, "https://www.yemenbooks.com/2025/07/Book-Holy-Quran-And-Islamic-Education-Part-Two-First-Grade-Yemen.html"),
-    VerifiedBook("القراءة – الجزء الأول", "الأول الأساسي", "اللغة العربية", 194, "https://www.yemenbooks.com/2025/07/Book-Reading-Part-One-First-Grade-Yemen.html"),
-    VerifiedBook("القراءة – الجزء الثاني", "الأول الأساسي", "اللغة العربية", 161, "https://www.yemenbooks.com/2025/07/Book-Reading-Part-Two-First-Grade-Yemen.html"),
-    VerifiedBook("أقرأ وأتعلم – الجزء الأول", "الأول الأساسي", "اللغة العربية", 192, "https://www.yemenbooks.com/2025/07/Book-Read-And-Learn-Part-One-First-Grade-Yemen.html"),
-    VerifiedBook("أقرأ وأتعلم – الجزء الثاني", "الأول الأساسي", "اللغة العربية", 192, "https://www.yemenbooks.com/2025/07/Book-Read-And-Learn-Part-Two-First-Grade-Yemen.html"),
+    VerifiedBook("أقرأ وأتعلم – الجزء الأول", "الأول الأساسي", "اللغة العربية", 0, "https://drive.google.com/uc?export=download&id=1thXlqIqKlsG70M4ecu_Zficss4zW-IGr"),
+    VerifiedBook("أقرأ وأتعلم – الجزء الثاني", "الأول الأساسي", "اللغة العربية", 0, "https://drive.google.com/uc?export=download&id=1rr8vKSSKZZJWJIOh9hv3eMcak2NQfyNK"),
+    VerifiedBook("القراءة – الجزء الأول", "الأول الأساسي", "اللغة العربية", 0, "https://drive.google.com/uc?export=download&id=1od7wpXoDzFQ5-VwTKUDzCpTNQBFPLVlf"),
+    VerifiedBook("القراءة – الجزء الثاني", "الأول الأساسي", "اللغة العربية", 0, "https://drive.google.com/uc?export=download&id=16z-74E2M9kUwaI_V9qowuSLs4lHh3km5"),
+    VerifiedBook("القرآن الكريم وعلومه والتربية الإسلامية – الجزء الأول", "الأول الأساسي", "التربية الإسلامية", 0, "https://drive.google.com/uc?export=download&id=1Wgm8fDxTUP1-Cdcf1HOalzohnnKOj3N7"),
+    VerifiedBook("القرآن الكريم وعلومه والتربية الإسلامية – الجزء الثاني", "الأول الأساسي", "التربية الإسلامية", 0, "https://drive.google.com/uc?export=download&id=1RApxkfYy7FTZWXz555iaJhnDU8xpIV5C"),
+    VerifiedBook("الرياضيات – الجزء الأول", "الأول الأساسي", "الرياضيات", 0, "https://drive.google.com/uc?export=download&id=1cmA7NAiVltJXL9gidd9bbBw4r4H74Ru1"),
+    VerifiedBook("الرياضيات – الجزء الثاني", "الأول الأساسي", "الرياضيات", 0, "https://drive.google.com/uc?export=download&id=1bdGmq48CHIjNOecgzdVGcv5HBwAaN4bq"),
+    VerifiedBook("العلوم – الجزء الأول", "الأول الأساسي", "العلوم", 0, "https://drive.google.com/uc?export=download&id=1ji_3Ih_Bkc-DwcttDfDqkzoG-2TrCB3i"),
+    VerifiedBook("العلوم – الجزء الثاني", "الأول الأساسي", "العلوم", 0, "https://drive.google.com/uc?export=download&id=1EsZYUrgTjpXkDo6PU3nGCOpHz3jz1ghv"),
     VerifiedBook("السيرة – الجزء الأول", "الثاني الثانوي", "التربية الإسلامية", 41, "https://yembooks.com/item/sira-part-1-grade-11-aden"),
     VerifiedBook("السيرة – الترم الثاني", "الثاني الثانوي", "التربية الإسلامية", 58, "https://yembooks.com/item/sira-part-2-grade-11-aden"),
     VerifiedBook("الإيمان", "الثاني الثانوي", "التربية الإسلامية", 94, "https://yembooks.com/item/iman-grade-11-aden"),
@@ -206,6 +213,21 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                                 Text("${book.grade} • ${book.subject}" + if (book.pages > 0) " • ${book.pages} صفحة" else "", color = Muted, fontSize = 12.sp)
                                 Spacer(Modifier.height(6.dp))
                                 Text("فتح صفحة الكتاب ومصدره", color = Blue, fontSize = 13.sp)
+                            }
+                            if (book.sourceUrl.contains("drive.google.com/uc?")) {
+                                IconButton(onClick = {
+                                    val fileName = (book.title.replace(Regex("[^\\p{L}\\p{N} -]"), "").replace(" ", "_") + ".pdf")
+                                    val request = DownloadManager.Request(Uri.parse(book.sourceUrl))
+                                        .setTitle(book.title)
+                                        .setDescription("تنزيل كتاب همدان")
+                                        .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                                        .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                                    val manager = context.getSystemService(DownloadManager::class.java)
+                                    manager.enqueue(request)
+                                    Toast.makeText(context, "بدأ طلب تنزيل الكتاب. تحقق من إشعار التنزيلات.", Toast.LENGTH_LONG).show()
+                                }) {
+                                    Icon(Icons.Default.Download, contentDescription = "تنزيل الكتاب", tint = Blue)
+                                }
                             }
                             IconButton(onClick = { onToggleFavorite(book.sourceUrl) }) {
                                 Icon(
