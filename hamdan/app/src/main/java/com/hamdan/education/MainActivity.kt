@@ -372,7 +372,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                                         .setTitle(book.title)
                                         .setDescription("تنزيل كتاب همدان")
                                         .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                                        .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                                        .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, fileName)
                                     val manager = context.getSystemService(DownloadManager::class.java)
                                     manager.enqueue(request)
                                     Toast.makeText(context, "بدأ طلب تنزيل الكتاب. تحقق من إشعار التنزيلات.", Toast.LENGTH_LONG).show()
