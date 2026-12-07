@@ -1,3 +1,4 @@
+// Hamdan catalog build trigger: updated catalog includes the current Aden textbook references.
 package com.hamdan.education
 
 import android.os.Bundle
