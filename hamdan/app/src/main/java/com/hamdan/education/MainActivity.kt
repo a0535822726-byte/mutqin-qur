@@ -53,7 +53,11 @@ private val verifiedAdenBooks = listOf(
     VerifiedBook("القرآن الكريم", "الثالث الثانوي", "القرآن الكريم", 189, "https://yembooks.com/item/quran-grade-12-aden"),
     VerifiedBook("الأدب والنصوص والنقد", "الثالث الثانوي", "اللغة العربية", 220, "https://yembooks.com/item/literature-grade-12-aden"),
     VerifiedBook("النحو والصرف", "الثالث الثانوي", "اللغة العربية", 205, "https://yembooks.com/item/grammar-grade-12-aden"),
-    VerifiedBook("القراءة", "الثالث الثانوي", "اللغة العربية", 104, "https://yembooks.com/item/reading-grade-12-aden")
+    VerifiedBook("القراءة", "الثالث الثانوي", "اللغة العربية", 104, "https://yembooks.com/item/reading-grade-12-aden"),
+    VerifiedBook("الحديث والفقه – الجزء الأول", "الثاني الثانوي", "التربية الإسلامية", 90, "https://yembooks.com/item/hadith-fiqh-part-1-grade-11-aden"),
+    VerifiedBook("القرآن الكريم وعلومه – الجزء الثاني", "الثاني الثانوي", "القرآن الكريم", 87, "https://yembooks.com/item/quran-part-2-grade-11-aden"),
+    VerifiedBook("النحو والصرف – الجزء الأول", "الثاني الثانوي", "اللغة العربية", 120, "https://yembooks.com/item/grammar-part-1-grade-11-aden"),
+    VerifiedBook("النحو والصرف – الجزء الثاني", "الثاني الثانوي", "اللغة العربية", 110, "https://yembooks.com/item/grammar-part-2-grade-11-aden")
 )
 
 class MainActivity : ComponentActivity() {
