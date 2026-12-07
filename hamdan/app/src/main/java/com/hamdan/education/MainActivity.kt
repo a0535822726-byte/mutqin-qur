@@ -367,7 +367,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                             }
                             if (book.sourceUrl.contains("drive.google.com/uc?")) {
                                 IconButton(onClick = {
-                                    val fileName = (book.title.replace(Regex("[^\\\\p{L}\\\\p{N} -]"), "").replace(" ", "_") + ".pdf")
+                                    val fileName = (("${book.grade}_${book.title}").replace(Regex("[^\\p{L}\\p{N} -]"), "").replace(" ", "_") + ".pdf")
                                     val request = DownloadManager.Request(Uri.parse(book.sourceUrl))
                                         .setTitle(book.title)
                                         .setDescription("تنزيل كتاب همدان")
@@ -449,7 +449,7 @@ private fun FavoritesScreen(favoriteUrls: Set<String>, onToggleFavorite: (String
 
 @Composable
 private fun DownloadsScreen() {
-    EmptyScreen("ملفاتك التي تم تنزيلها", "كتب الصف الأول التي تضغط زر التنزيل لها تُحفظ في مجلد Downloads على جهازك. افتح تطبيق ملفاتي في الهاتف ثم مجلد Downloads لقراءتها دون إنترنت بعد اكتمال التنزيل.")
+    EmptyScreen("ملفاتك التي تم تنزيلها", "الكتب التي تضغط زر التنزيل لها تُحفظ في مجلد Downloads على جهازك. بعد اكتمال التنزيل، افتح تطبيق ملفاتي ثم مجلد Downloads لقراءتها دون إنترنت.")
 }
 
 @Composable
