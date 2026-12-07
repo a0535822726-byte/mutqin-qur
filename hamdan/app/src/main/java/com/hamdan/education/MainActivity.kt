@@ -1,0 +1,180 @@
+package com.hamdan.education
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private val Navy = Color(0xFF172554)
+private val Blue = Color(0xFF2563EB)
+private val Sky = Color(0xFFEFF6FF)
+private val Ink = Color(0xFF172033)
+private val Muted = Color(0xFF64748B)
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { HamdanApp() }
+    }
+}
+
+@Composable
+fun HamdanApp() {
+    var tab by remember { mutableStateOf("الرئيسية") }
+    var selectedGrade by remember { mutableStateOf<String?>(null) }
+    var query by remember { mutableStateOf("") }
+    val grades = listOf(
+        "الأول الأساسي", "الثاني الأساسي", "الثالث الأساسي",
+        "الرابع الأساسي", "الخامس الأساسي", "السادس الأساسي",
+        "السابع الأساسي", "الثامن الأساسي", "التاسع الأساسي",
+        "الأول الثانوي", "الثاني الثانوي", "الثالث الثانوي"
+    )
+    MaterialTheme(colorScheme = lightColorScheme(
+        primary = Blue, secondary = Color(0xFFF59E0B),
+        background = Color(0xFFF8FAFC), surface = Color.White
+    )) {
+        Scaffold(
+            containerColor = Color(0xFFF8FAFC),
+            bottomBar = {
+                NavigationBar(containerColor = Color.White) {
+                    val tabs = listOf(
+                        Triple("الرئيسية", Icons.Default.Home, "home"),
+                        Triple("الكتب", Icons.Default.Book, "books"),
+                        Triple("المفضلة", Icons.Default.Favorite, "fav"),
+                        Triple("التنزيلات", Icons.Default.Download, "downloads")
+                    )
+                    tabs.forEach { (label, icon, _) ->
+                        NavigationBarItem(
+                            selected = tab == label,
+                            onClick = { tab = label; selectedGrade = null },
+                            icon = { Icon(icon, contentDescription = label) },
+                            label = { Text(label, fontSize = 11.sp) }
+                        )
+                    }
+                }
+            }
+        ) { padding ->
+            Column(Modifier.fillMaxSize().padding(padding).background(Color(0xFFF8FAFC))) {
+                Header()
+                when (tab) {
+                    "الرئيسية" -> HomeScreen(grades) { selectedGrade = it; tab = "الكتب" }
+                    "الكتب" -> BooksScreen(grades, selectedGrade, query, { query = it }) { selectedGrade = it }
+                    "المفضلة" -> EmptyScreen("المفضلة", "ستظهر هنا الكتب التي تضيفها للمفضلة.")
+                    else -> EmptyScreen("التنزيلات", "ستظهر هنا الكتب المحفوظة للعمل دون إنترنت.")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Header() {
+    Column(Modifier.fillMaxWidth().background(Navy).padding(horizontal = 20.dp, vertical = 20.dp)) {
+        Text("هَمْدان", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+        Text("مكتبتك المدرسية اليمنية", color = Color(0xFFBFDBFE), fontSize = 14.sp)
+        Spacer(Modifier.height(14.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Book, contentDescription = null, tint = Color(0xFFFBBF24))
+            Spacer(Modifier.width(8.dp))
+            Text("المناهج الحكومية اليمنية – عدن", color = Color.White, fontSize = 13.sp)
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(grades: List<String>, onGrade: (String) -> Unit) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Sky), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(18.dp)) {
+                    Text("ابدأ من صفك الدراسي", color = Navy, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(6.dp))
+                    Text("اختر الصف لعرض المواد والكتب المتاحة.", color = Muted)
+                }
+            }
+        }
+        item { SectionTitle("المرحلة الأساسية") }
+        items(grades.take(9)) { GradeCard(it) { onGrade(it) } }
+        item { SectionTitle("المرحلة الثانوية") }
+        items(grades.takeLast(3)) { GradeCard(it) { onGrade(it) } }
+        item {
+            Text("لن نعرض كتاباً أو حلاً قبل التحقق من مطابقته لمنهج عدن والصف والطبعة.", color = Muted, fontSize = 12.sp, modifier = Modifier.padding(vertical = 8.dp))
+        }
+    }
+}
+
+@Composable
+private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: String, onQuery: (String) -> Unit, onGrade: (String) -> Unit) {
+    Column(Modifier.fillMaxSize().padding(16.dp)) {
+        OutlinedTextField(
+            value = query, onValueChange = onQuery, modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("ابحث عن كتاب أو مادة") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            singleLine = true, shape = RoundedCornerShape(16.dp)
+        )
+        Spacer(Modifier.height(12.dp))
+        Text("اختر الصف", fontWeight = FontWeight.Bold, color = Ink, fontSize = 18.sp)
+        Spacer(Modifier.height(8.dp))
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(grades.filter { selectedGrade == null || it == selectedGrade }) { grade -> GradeCard(grade) { onGrade(grade) } }
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text("لم تُضف ملفات كتب موثقة بعد", fontWeight = FontWeight.Bold, color = Ink)
+                        Spacer(Modifier.height(4.dp))
+                        Text("لن نخلط بين منهج عدن وصنعاء، ولن نضع حلولاً غير مؤكدة.", color = Muted, fontSize = 13.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GradeCard(grade: String, onClick: () -> Unit) {
+    Card(modifier = Modifier.fillMaxWidth().clickable { onClick() }, shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = Color.White), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(42.dp).background(Sky, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.Book, contentDescription = null, tint = Blue)
+            }
+            Spacer(Modifier.width(12.dp))
+            Text(grade, modifier = Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
+            Text("عرض", color = Blue, fontSize = 13.sp)
+        }
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(text, color = Navy, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+}
+
+@Composable
+private fun EmptyScreen(title: String, message: String) {
+    Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Icon(Icons.Default.Book, contentDescription = null, tint = Blue, modifier = Modifier.size(48.dp))
+        Spacer(Modifier.height(12.dp))
+        Text(title, color = Ink, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(6.dp))
+        Text(message, color = Muted)
+    }
+}
