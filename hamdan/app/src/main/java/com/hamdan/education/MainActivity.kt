@@ -1,8 +1,11 @@
 package com.hamdan.education
 
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -29,6 +32,21 @@ private val Blue = Color(0xFF2563EB)
 private val Sky = Color(0xFFEFF6FF)
 private val Ink = Color(0xFF172033)
 private val Muted = Color(0xFF64748B)
+
+private data class VerifiedBook(
+    val title: String,
+    val grade: String,
+    val subject: String,
+    val pages: Int,
+    val sourceUrl: String
+)
+
+private val verifiedAdenBooks = listOf(
+    VerifiedBook("السيرة – الجزء الأول", "الثاني الثانوي", "التربية الإسلامية", 41, "https://yembooks.com/item/sira-part-1-grade-11-aden"),
+    VerifiedBook("السيرة – الترم الثاني", "الثاني الثانوي", "التربية الإسلامية", 58, "https://yembooks.com/item/sira-part-2-grade-11-aden"),
+    VerifiedBook("الإيمان", "الثاني الثانوي", "التربية الإسلامية", 94, "https://yembooks.com/item/iman-grade-11-aden"),
+    VerifiedBook("الحديث والفقه – الجزء الثاني", "الثاني الثانوي", "التربية الإسلامية", 106, "https://yembooks.com/item/hadith-fiqh-part-2-grade-11-aden")
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -124,6 +142,7 @@ private fun HomeScreen(grades: List<String>, onGrade: (String) -> Unit) {
 
 @Composable
 private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: String, onQuery: (String) -> Unit, onGrade: (String) -> Unit) {
+    val context = LocalContext.current
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         OutlinedTextField(
             value = query, onValueChange = onQuery, modifier = Modifier.fillMaxWidth(),
@@ -135,13 +154,38 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
         Text("اختر الصف", fontWeight = FontWeight.Bold, color = Ink, fontSize = 18.sp)
         Spacer(Modifier.height(8.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(grades.filter { selectedGrade == null || it == selectedGrade }) { grade -> GradeCard(grade) { onGrade(grade) } }
+            items(grades.filter { selectedGrade == null || it == selectedGrade }) { grade ->
+                GradeCard(grade) { onGrade(grade) }
+            }
+            val booksForGrade = verifiedAdenBooks.filter {
+                (selectedGrade == null || it.grade == selectedGrade) &&
+                (query.isBlank() || it.title.contains(query, true) || it.subject.contains(query, true))
+            }
+            if (booksForGrade.isNotEmpty()) {
+                item { SectionTitle("كتب عُثر على صفحاتها – منهج عدن") }
+                items(booksForGrade) { book ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(book.sourceUrl)))
+                        },
+                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Column(Modifier.padding(14.dp)) {
+                            Text(book.title, color = Ink, fontWeight = FontWeight.Bold)
+                            Text("${book.grade} • ${book.subject} • ${book.pages} صفحة", color = Muted, fontSize = 12.sp)
+                            Spacer(Modifier.height(6.dp))
+                            Text("فتح صفحة الكتاب ومصدره", color = Blue, fontSize = 13.sp)
+                        }
+                    }
+                }
+            }
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
                     Column(Modifier.padding(16.dp)) {
-                        Text("لم تُضف ملفات كتب موثقة بعد", fontWeight = FontWeight.Bold, color = Ink)
+                        Text("تنبيه حول الملفات", fontWeight = FontWeight.Bold, color = Ink)
                         Spacer(Modifier.height(4.dp))
-                        Text("لن نخلط بين منهج عدن وصنعاء، ولن نضع حلولاً غير مؤكدة.", color = Muted, fontSize = 13.sp)
+                        Text("هذه روابط صفحات كتب مصنفة لمنهج عدن، وليست ملفات PDF مدمجة أو متاحة دون إنترنت داخل التطبيق حتى الآن. لم نعثر بعد على نسخ حلول موثقة.", color = Muted, fontSize = 13.sp)
                     }
                 }
             }
