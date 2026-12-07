@@ -189,6 +189,11 @@ private val verifiedAdenBooks = listOf(
     VerifiedBook("القرآن الكريم وعلومه – الجزء الثاني", "الثاني الثانوي", "القرآن الكريم", 87, "https://yembooks.com/item/quran-part-2-grade-11-aden"),
     VerifiedBook("النحو والصرف – الجزء الأول", "الثاني الثانوي", "اللغة العربية", 120, "https://yembooks.com/item/grammar-part-1-grade-11-aden"),
     VerifiedBook("النحو والصرف – الجزء الثاني", "الثاني الثانوي", "اللغة العربية", 110, "https://yembooks.com/item/grammar-part-2-grade-11-aden")
+    VerifiedBook("اللغة الإنجليزية – كتاب الدروس (English Pupil’s)", "الثاني الثانوي", "اللغة الإنجليزية", 72, "https://www.yemenbooks.com/2021/09/Book-English-Pupils-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027"),
+    VerifiedBook("اللغة الإنجليزية – كتاب التمارين (English Workbook)", "الثاني الثانوي", "اللغة الإنجليزية", 144, "https://www.yemenbooks.com/2021/09/Book-English-Work-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027"),
+    VerifiedBook("الفيزياء", "الثاني الثانوي", "الفيزياء", 0, "https://www.yemenbooks.com/2021/09/Book-Physical-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027"),
+    VerifiedBook("الجغرافيا", "الثاني الثانوي", "الجغرافيا", 194, "https://www.yemenbooks.com/2021/09/Book-Geographic-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027"),
+    VerifiedBook("التاريخ – الجزء الثاني", "الثاني الثانوي", "التاريخ", 113, "https://www.yemenbooks.com/2021/09/Book-History-Part-2-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027")
 )
 
 class MainActivity : ComponentActivity() {
