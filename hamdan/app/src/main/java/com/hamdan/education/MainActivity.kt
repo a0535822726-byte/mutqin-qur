@@ -507,7 +507,7 @@ private fun DownloadsScreen() {
                                 Intent(context, PdfReaderActivity::class.java).putExtra(
                                     PdfReaderActivity.EXTRA_DOWNLOAD_ID,
                                     entry.id
-                                )
+                                ).putExtra(PdfReaderActivity.EXTRA_TITLE, entry.title)
                             )
                         },
                         colors = CardDefaults.cardColors(containerColor = Color.White),
