@@ -365,7 +365,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                                 Spacer(Modifier.height(6.dp))
                                 Text("فتح صفحة الكتاب ومصدره", color = Blue, fontSize = 13.sp)
                             }
-                            if (book.sourceUrl.contains("drive.google.com/uc?")) {
+                            if (book.sourceUrl.contains("drive.google.com/uc?") || book.sourceUrl.substringBefore("?").endsWith(".pdf", ignoreCase = true)) {
                                 IconButton(onClick = {
                                     val fileName = (("${book.grade}_${book.title}").replace(Regex("[^\\p{L}\\p{N} -]"), "").replace(" ", "_") + ".pdf")
                                     val request = DownloadManager.Request(Uri.parse(book.sourceUrl))
