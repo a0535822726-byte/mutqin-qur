@@ -193,7 +193,23 @@ private val verifiedAdenBooks = listOf(
     VerifiedBook("اللغة الإنجليزية – كتاب التمارين (English Workbook)", "الثاني الثانوي", "اللغة الإنجليزية", 144, "https://www.yemenbooks.com/2021/09/Book-English-Work-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027"),
     VerifiedBook("الفيزياء", "الثاني الثانوي", "الفيزياء", 0, "https://www.yemenbooks.com/2021/09/Book-Physical-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027"),
     VerifiedBook("الجغرافيا", "الثاني الثانوي", "الجغرافيا", 194, "https://www.yemenbooks.com/2021/09/Book-Geographic-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027"),
-    VerifiedBook("التاريخ – الجزء الثاني", "الثاني الثانوي", "التاريخ", 113, "https://www.yemenbooks.com/2021/09/Book-History-Part-2-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027")
+    VerifiedBook("التاريخ – الجزء الثاني", "الثاني الثانوي", "التاريخ", 113, "https://www.yemenbooks.com/2021/09/Book-History-Part-2-Second-Secondary-Yemen.html", "مصدر يذكر نسختي عدن وصنعاء – 2027"),
+    VerifiedBook("اللغة الإنجليزية – كتاب التمارين", "الثالث الثانوي", "اللغة الإنجليزية", 0, "https://drive.google.com/uc?export=download&id=1PxgxeO0OXpqr6I40EkU47UxNXhvy-XGm", "طبعة 2006 – عدن"),
+    VerifiedBook("اللغة الإنجليزية – كتاب الدروس", "الثالث الثانوي", "اللغة الإنجليزية", 0, "https://drive.google.com/uc?export=download&id=1l9-MYQIghbmXTEwmoAuCQAvBJ2k3Jj4e", "طبعة 2006 – عدن"),
+    VerifiedBook("الرياضيات – التمارين – القسم الأدبي", "الثالث الثانوي", "الرياضيات", 0, "https://drive.google.com/uc?export=download&id=1e4mBY7RXDLtiUZBcNQQozCGQb8QQHudO", "طبعة 2017 – عدن"),
+    VerifiedBook("الرياضيات – التمارين – القسم العلمي", "الثالث الثانوي", "الرياضيات", 0, "https://drive.google.com/uc?export=download&id=1GnRcgdCMcK8nkvagT-oR08xanMlnYn5-", "طبعة 2017 – عدن"),
+    VerifiedBook("الرياضيات – القسم الأدبي", "الثالث الثانوي", "الرياضيات", 0, "https://drive.google.com/uc?export=download&id=1-Szs5j3XIAzr8ulmZwWjvRjoG7BMfJLe", "طبعة 2017 – عدن"),
+    VerifiedBook("الرياضيات – القسم العلمي", "الثالث الثانوي", "الرياضيات", 0, "https://drive.google.com/uc?export=download&id=1lXyTbqKwgzUYVHXOWQ_u_vo2Y_7PTOhm", "طبعة 2017 – عدن"),
+    VerifiedBook("الفيزياء", "الثالث الثانوي", "الفيزياء", 0, "https://drive.google.com/uc?export=download&id=1QHBJGDDyLw5t6-DhHclNrBfjv3cRFwso", "طبعة 2017 – عدن"),
+    VerifiedBook("الفيزياء – الأنشطة", "الثالث الثانوي", "الفيزياء", 0, "https://drive.google.com/uc?export=download&id=1kO40E2MWy9SbRmYyMMc-DVNyNeNgOgzO", "طبعة 2017 – عدن"),
+    VerifiedBook("الكيمياء", "الثالث الثانوي", "الكيمياء", 0, "https://drive.google.com/uc?export=download&id=1npbDViLDo2IkBPZUdzP61CINKosYc1fS", "طبعة 2017 – عدن"),
+    VerifiedBook("الكيمياء – الأنشطة", "الثالث الثانوي", "الكيمياء", 0, "https://drive.google.com/uc?export=download&id=1RtEeSv1rfh614CBpXU3Ze0FX6XrARNvp", "طبعة 2017 – عدن"),
+    VerifiedBook("الأحياء", "الثالث الثانوي", "الأحياء", 0, "https://drive.google.com/uc?export=download&id=1R3thzGzkqsx70MAeCwsl-K9iSc1N3r4J", "طبعة 2017 – عدن"),
+    VerifiedBook("الأحياء – الأنشطة", "الثالث الثانوي", "الأحياء", 0, "https://drive.google.com/uc?export=download&id=1-ivUF40rHfVrGetvzBb-Mr28_lNX7i7O", "طبعة 2017 – عدن"),
+    VerifiedBook("التاريخ", "الثالث الثانوي", "التاريخ", 0, "https://drive.google.com/uc?export=download&id=1FYbqa49PazkMZhbMqtcWeaESt_Pwobcw", "طبعة 2017 – عدن"),
+    VerifiedBook("علم الخرائط", "الثالث الثانوي", "علم الخرائط", 0, "https://drive.google.com/uc?export=download&id=1qicjE2xJDk9-YoGaSuW38V4MxNXnpPMm", "طبعة 2017 – عدن"),
+    VerifiedBook("علم النفس", "الثالث الثانوي", "علم النفس", 0, "https://drive.google.com/uc?export=download&id=1iu4wBe8tutytS_wcKp0z3moO3CxL_6w4", "طبعة 2017 – عدن"),
+    VerifiedBook("مبادئ الفلسفة", "الثالث الثانوي", "الفلسفة", 0, "https://drive.google.com/uc?export=download&id=1n5tKIr4toav3xulv8SwSqEJFQpNpbNaK", "طبعة 2017 – عدن")
 )
 
 class MainActivity : ComponentActivity() {
