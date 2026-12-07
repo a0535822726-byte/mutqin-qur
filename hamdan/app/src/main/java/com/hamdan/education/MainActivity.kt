@@ -288,7 +288,7 @@ private fun FavoritesScreen(favoriteUrls: Set<String>, onToggleFavorite: (String
 
 @Composable
 private fun DownloadsScreen() {
-    EmptyScreen("التنزيلات غير متاحة بعد", "المصادر الحالية صفحات ويب وليست روابط PDF مباشرة. لن نعرض زر تنزيل وهمياً. ستضاف التنزيلات عندما تتوفر ملفات PDF موثوقة قابلة للحفظ.")
+    EmptyScreen("ملفاتك التي تم تنزيلها", "كتب الصف الأول التي تضغط زر التنزيل لها تُحفظ في مجلد Downloads على جهازك. افتح تطبيق ملفاتي في الهاتف ثم مجلد Downloads لقراءتها دون إنترنت بعد اكتمال التنزيل.")
 }
 
 @Composable
