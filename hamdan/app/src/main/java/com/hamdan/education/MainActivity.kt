@@ -447,9 +447,82 @@ private fun FavoritesScreen(favoriteUrls: Set<String>, onToggleFavorite: (String
     }
 }
 
+private data class DownloadEntry(
+    val id: Long,
+    val title: String,
+    val status: Int
+)
+
+private fun readDownloadEntries(manager: DownloadManager): List<DownloadEntry> {
+    val entries = mutableListOf<DownloadEntry>()
+    val cursor = manager.query(DownloadManager.Query())
+    cursor.use {
+        val idColumn = it.getColumnIndex(DownloadManager.COLUMN_ID)
+        val titleColumn = it.getColumnIndex(DownloadManager.COLUMN_TITLE)
+        val statusColumn = it.getColumnIndex(DownloadManager.COLUMN_STATUS)
+        while (it.moveToNext()) {
+            if (idColumn >= 0 && titleColumn >= 0 && statusColumn >= 0) {
+                entries.add(
+                    DownloadEntry(
+                        it.getLong(idColumn),
+                        it.getString(titleColumn) ?: "كتاب بدون اسم",
+                        it.getInt(statusColumn)
+                    )
+                )
+            }
+        }
+    }
+    return entries.sortedByDescending { it.id }
+}
+
 @Composable
 private fun DownloadsScreen() {
-    EmptyScreen("ملفاتك التي تم تنزيلها", "الكتب التي تضغط زر التنزيل لها تُحفظ في مجلد Downloads على جهازك. بعد اكتمال التنزيل، افتح تطبيق ملفاتي ثم مجلد Downloads لقراءتها دون إنترنت.")
+    val context = LocalContext.current
+    val manager = remember { context.getSystemService(DownloadManager::class.java) }
+    var entries by remember { mutableStateOf(readDownloadEntries(manager)) }
+    Column(Modifier.fillMaxSize().padding(16.dp)) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("التنزيلات", color = Navy, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            TextButton(onClick = { entries = readDownloadEntries(manager) }) { Text("تحديث القائمة") }
+        }
+        if (entries.isEmpty()) {
+            EmptyScreen("لا توجد تنزيلات بعد", "نزّل كتاباً من تبويب الكتب، ثم ارجع إلى هنا لفتحه دون إنترنت.")
+        } else {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(entries) { entry ->
+                    val completed = entry.status == DownloadManager.STATUS_SUCCESSFUL
+                    val statusText = when (entry.status) {
+                        DownloadManager.STATUS_SUCCESSFUL -> "اكتمل التنزيل • اضغط للقراءة"
+                        DownloadManager.STATUS_FAILED -> "فشل التنزيل • أعد المحاولة من قائمة الكتب"
+                        DownloadManager.STATUS_PAUSED -> "التنزيل متوقف مؤقتاً"
+                        DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING -> "جارٍ التنزيل"
+                        else -> "حالة غير معروفة"
+                    }
+                    Card(
+                        modifier = Modifier.fillMaxWidth().clickable(enabled = completed) {
+                            context.startActivity(
+                                Intent(context, PdfReaderActivity::class.java).putExtra(
+                                    PdfReaderActivity.EXTRA_DOWNLOAD_ID,
+                                    entry.id
+                                )
+                            )
+                        },
+                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                            Text(entry.title, color = Ink, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.height(4.dp))
+                            Text(statusText, color = if (completed) Blue else Muted, fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
