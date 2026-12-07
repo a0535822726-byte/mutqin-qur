@@ -220,7 +220,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
             if (selectedGrade == null) {
                 item {
                     SectionTitle("الكتب المتاحة الآن")
-                    Text("هذه الكتب التي أُضيفت للمكتبة حتى الآن. اختر صفاً لتصفية الكتب.", color = Muted, fontSize = 12.sp)
+                    Text("إجمالي الكتب المدرجة: ${verifiedAdenBooks.size} كتاباً. اختر صفاً لتصفية الكتب.", color = Muted, fontSize = 12.sp)
                 }
             } else {
                 item {
