@@ -43,6 +43,12 @@ private data class VerifiedBook(
 )
 
 private val verifiedAdenBooks = listOf(
+    VerifiedBook("القرآن الكريم وعلومه والتربية الإسلامية – الجزء الأول", "الأول الأساسي", "التربية الإسلامية", 98, "https://www.yemenbooks.com/2025/07/Book-Holy-Quran-And-Islamic-Education-Part-One-First-Grade-Yemen.html"),
+    VerifiedBook("القرآن الكريم وعلومه والتربية الإسلامية – الجزء الثاني", "الأول الأساسي", "التربية الإسلامية", 112, "https://www.yemenbooks.com/2025/07/Book-Holy-Quran-And-Islamic-Education-Part-Two-First-Grade-Yemen.html"),
+    VerifiedBook("القراءة – الجزء الأول", "الأول الأساسي", "اللغة العربية", 194, "https://www.yemenbooks.com/2025/07/Book-Reading-Part-One-First-Grade-Yemen.html"),
+    VerifiedBook("القراءة – الجزء الثاني", "الأول الأساسي", "اللغة العربية", 161, "https://www.yemenbooks.com/2025/07/Book-Reading-Part-Two-First-Grade-Yemen.html"),
+    VerifiedBook("أقرأ وأتعلم – الجزء الأول", "الأول الأساسي", "اللغة العربية", 192, "https://www.yemenbooks.com/2025/07/Book-Read-And-Learn-Part-One-First-Grade-Yemen.html"),
+    VerifiedBook("أقرأ وأتعلم – الجزء الثاني", "الأول الأساسي", "اللغة العربية", 192, "https://www.yemenbooks.com/2025/07/Book-Read-And-Learn-Part-Two-First-Grade-Yemen.html"),
     VerifiedBook("السيرة – الجزء الأول", "الثاني الثانوي", "التربية الإسلامية", 41, "https://yembooks.com/item/sira-part-1-grade-11-aden"),
     VerifiedBook("السيرة – الترم الثاني", "الثاني الثانوي", "التربية الإسلامية", 58, "https://yembooks.com/item/sira-part-2-grade-11-aden"),
     VerifiedBook("الإيمان", "الثاني الثانوي", "التربية الإسلامية", 94, "https://yembooks.com/item/iman-grade-11-aden"),
