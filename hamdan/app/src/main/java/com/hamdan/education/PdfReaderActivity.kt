@@ -31,6 +31,13 @@ class PdfReaderActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(245, 247, 250))
         }
+        val bookTitle = TextView(this).apply {
+            text = intent.getStringExtra(EXTRA_TITLE) ?: "قارئ الكتب"
+            textSize = 17f
+            gravity = Gravity.CENTER
+            setTextColor(Color.rgb(20, 45, 65))
+            setPadding(12, 12, 12, 8)
+        }
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -60,6 +67,7 @@ class PdfReaderActivity : Activity() {
             setBackgroundColor(Color.rgb(225, 229, 235))
             setPadding(8, 8, 8, 8)
         }
+        root.addView(bookTitle, LinearLayout.LayoutParams(-1, -2))
         root.addView(toolbar, LinearLayout.LayoutParams(-1, -2))
         root.addView(pageImage, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
@@ -143,5 +151,6 @@ class PdfReaderActivity : Activity() {
 
     companion object {
         const val EXTRA_DOWNLOAD_ID = "hamdan_download_id"
+        const val EXTRA_TITLE = "hamdan_book_title"
     }
 }
