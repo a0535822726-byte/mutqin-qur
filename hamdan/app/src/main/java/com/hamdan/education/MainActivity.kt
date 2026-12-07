@@ -178,7 +178,7 @@ private fun HomeScreen(grades: List<String>, onGrade: (String) -> Unit) {
 }
 
 @Composable
-private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: String, favoriteUrls: Set<String>, onQuery: (String) -> Unit, onGrade: (String) -> Unit, onToggleFavorite: (String) -> Unit) {
+private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: String, favoriteUrls: Set<String>, onQuery: (String) -> Unit, onGrade: (String?) -> Unit, onToggleFavorite: (String) -> Unit) {
     val context = LocalContext.current
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         OutlinedTextField(
@@ -191,15 +191,25 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
         Text("اختر الصف", fontWeight = FontWeight.Bold, color = Ink, fontSize = 18.sp)
         Spacer(Modifier.height(8.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(grades.filter { selectedGrade == null || it == selectedGrade }) { grade ->
-                GradeCard(grade) { onGrade(grade) }
+            if (selectedGrade == null) {
+                item {
+                    SectionTitle("الكتب المتاحة الآن")
+                    Text("هذه الكتب التي أُضيفت للمكتبة حتى الآن. اختر صفاً لتصفية الكتب.", color = Muted, fontSize = 12.sp)
+                }
+            } else {
+                item {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(selectedGrade, color = Navy, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { onGrade(null) }) { Text("كل الصفوف") }
+                    }
+                }
             }
             val booksForGrade = verifiedAdenBooks.filter {
                 (selectedGrade == null || it.grade == selectedGrade) &&
                 (query.isBlank() || it.title.contains(query, true) || it.subject.contains(query, true))
             }
             if (booksForGrade.isNotEmpty()) {
-                item { SectionTitle("كتب عُثر على صفحاتها – منهج عدن") }
+                if (selectedGrade != null) item { SectionTitle("الكتب المتاحة في هذا الصف") }
                 items(booksForGrade) { book ->
                     Card(
                         modifier = Modifier.fillMaxWidth().clickable {
@@ -218,7 +228,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                             }
                             if (book.sourceUrl.contains("drive.google.com/uc?")) {
                                 IconButton(onClick = {
-                                    val fileName = (book.title.replace(Regex("[^\\p{L}\\p{N} -]"), "").replace(" ", "_") + ".pdf")
+                                    val fileName = (book.title.replace(Regex("[^\\\\p{L}\\\\p{N} -]"), "").replace(" ", "_") + ".pdf")
                                     val request = DownloadManager.Request(Uri.parse(book.sourceUrl))
                                         .setTitle(book.title)
                                         .setDescription("تنزيل كتاب همدان")
@@ -241,13 +251,23 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                         }
                     }
                 }
+            } else if (selectedGrade != null) {
+                item {
+                    EmptyScreen("لا توجد كتب مضافة لهذا الصف بعد", "لم نعثر بعد على ملفات موثوقة لهذا الصف من منهج عدن. لن نضع كتباً غير مؤكدة.")
+                }
+            } else {
+                item { Text("لا توجد نتائج تطابق البحث.", color = Muted) }
+            }
+            if (selectedGrade == null) {
+                item { SectionTitle("تصفح حسب الصف") }
+                items(grades) { grade -> GradeCard(grade) { onGrade(grade) } }
             }
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
                     Column(Modifier.padding(16.dp)) {
                         Text("تنبيه حول الملفات", fontWeight = FontWeight.Bold, color = Ink)
                         Spacer(Modifier.height(4.dp))
-                        Text("هذه روابط صفحات كتب مصنفة لمنهج عدن، وليست ملفات PDF مدمجة أو متاحة دون إنترنت داخل التطبيق حتى الآن. لم نعثر بعد على نسخ حلول موثقة.", color = Muted, fontSize = 13.sp)
+                        Text("بعض الكتب متاحة عبر روابط ملفات مباشرة، وأخرى تفتح صفحة المصدر. الكتب غير مضافة للقراءة داخل التطبيق بعد. لم نعثر بعد على نسخ حلول موثقة.", color = Muted, fontSize = 13.sp)
                     }
                 }
             }
