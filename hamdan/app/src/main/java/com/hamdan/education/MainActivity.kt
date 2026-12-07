@@ -50,7 +50,10 @@ private val verifiedAdenBooks = listOf(
     VerifiedBook("السيرة", "الثالث الثانوي", "التربية الإسلامية", 75, "https://yembooks.com/item/seerah-grade-12-aden"),
     VerifiedBook("الحديث والفقه", "الثالث الثانوي", "التربية الإسلامية", 186, "https://yembooks.com/item/hadith-fiqh-grade-12-aden"),
     VerifiedBook("الإيمان", "الثالث الثانوي", "التربية الإسلامية", 0, "https://yembooks.com/item/iman-grade-12-aden"),
-    VerifiedBook("القرآن الكريم", "الثالث الثانوي", "القرآن الكريم", 189, "https://yembooks.com/item/quran-grade-12-aden")
+    VerifiedBook("القرآن الكريم", "الثالث الثانوي", "القرآن الكريم", 189, "https://yembooks.com/item/quran-grade-12-aden"),
+    VerifiedBook("الأدب والنصوص والنقد", "الثالث الثانوي", "اللغة العربية", 220, "https://yembooks.com/item/literature-grade-12-aden"),
+    VerifiedBook("النحو والصرف", "الثالث الثانوي", "اللغة العربية", 205, "https://yembooks.com/item/grammar-grade-12-aden"),
+    VerifiedBook("القراءة", "الثالث الثانوي", "اللغة العربية", 104, "https://yembooks.com/item/reading-grade-12-aden")
 )
 
 class MainActivity : ComponentActivity() {
@@ -178,7 +181,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                     ) {
                         Column(Modifier.padding(14.dp)) {
                             Text(book.title, color = Ink, fontWeight = FontWeight.Bold)
-                            Text("${book.grade} • ${book.subject} • ${book.pages} صفحة", color = Muted, fontSize = 12.sp)
+                            Text("${book.grade} • ${book.subject}" + if (book.pages > 0) " • ${book.pages} صفحة" else "", color = Muted, fontSize = 12.sp)
                             Spacer(Modifier.height(6.dp))
                             Text("فتح صفحة الكتاب ومصدره", color = Blue, fontSize = 13.sp)
                         }
