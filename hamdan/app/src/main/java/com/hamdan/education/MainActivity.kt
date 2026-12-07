@@ -209,7 +209,8 @@ private val verifiedAdenBooks = listOf(
     VerifiedBook("التاريخ", "الثالث الثانوي", "التاريخ", 0, "https://drive.google.com/uc?export=download&id=1FYbqa49PazkMZhbMqtcWeaESt_Pwobcw", "طبعة 2017 – عدن"),
     VerifiedBook("علم الخرائط", "الثالث الثانوي", "علم الخرائط", 0, "https://drive.google.com/uc?export=download&id=1qicjE2xJDk9-YoGaSuW38V4MxNXnpPMm", "طبعة 2017 – عدن"),
     VerifiedBook("علم النفس", "الثالث الثانوي", "علم النفس", 0, "https://drive.google.com/uc?export=download&id=1iu4wBe8tutytS_wcKp0z3moO3CxL_6w4", "طبعة 2017 – عدن"),
-    VerifiedBook("مبادئ الفلسفة", "الثالث الثانوي", "الفلسفة", 0, "https://drive.google.com/uc?export=download&id=1n5tKIr4toav3xulv8SwSqEJFQpNpbNaK", "طبعة 2017 – عدن")
+    VerifiedBook("مبادئ الفلسفة", "الثالث الثانوي", "الفلسفة", 0, "https://drive.google.com/uc?export=download&id=1n5tKIr4toav3xulv8SwSqEJFQpNpbNaK", "طبعة 2017 – عدن"),
+    VerifiedBook("الجغرافيا", "الثالث الثانوي", "الجغرافيا", 0, "https://drive.google.com/uc?export=download&id=1qicjE2xJDk9-YoGaSuW38V4MxNXnpPMm", "طبعة 2017 – عدن")
 )
 
 class MainActivity : ComponentActivity() {
