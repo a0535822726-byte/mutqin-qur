@@ -10,6 +10,7 @@ import android.os.ParcelFileDescriptor
 import android.view.Gravity
 import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.ScaleGestureDetector
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
@@ -20,6 +21,9 @@ class PdfReaderActivity : Activity() {
     private var renderer: PdfRenderer? = null
     private var descriptor: ParcelFileDescriptor? = null
     private var pageIndex = 0
+    private var pageBitmap: Bitmap? = null
+    private var zoomScale = 1f
+    private var currentDownloadId = -1L
     private lateinit var pageImage: ImageView
     private lateinit var pageLabel: TextView
     private lateinit var previousButton: Button
@@ -75,13 +79,20 @@ class PdfReaderActivity : Activity() {
         val pageGestures = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(event: MotionEvent): Boolean = true
 
+            override fun onDoubleTap(event: MotionEvent): Boolean {
+                zoomScale = 1f
+                pageImage.scaleX = 1f
+                pageImage.scaleY = 1f
+                return true
+            }
+
             override fun onFling(
                 start: MotionEvent?,
                 end: MotionEvent,
                 velocityX: Float,
                 velocityY: Float
             ): Boolean {
-                if (start == null) return false
+                if (start == null || zoomScale > 1.05f) return false
                 val distanceX = end.x - start.x
                 val distanceY = end.y - start.y
                 if (kotlin.math.abs(distanceX) > 90 &&
@@ -93,16 +104,31 @@ class PdfReaderActivity : Activity() {
                 return false
             }
         })
-        pageImage.setOnTouchListener { _, event -> pageGestures.onTouchEvent(event) }
+        val scaleGestures = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScale(detector: ScaleGestureDetector): Boolean {
+                zoomScale = (zoomScale * detector.scaleFactor).coerceIn(1f, 4f)
+                pageImage.scaleX = zoomScale
+                pageImage.scaleY = zoomScale
+                return true
+            }
+        })
+        pageImage.setOnTouchListener { _, event ->
+            scaleGestures.onTouchEvent(event)
+            pageGestures.onTouchEvent(event)
+            true
+        }
 
         try {
             val downloadId = intent.getLongExtra(EXTRA_DOWNLOAD_ID, -1L)
+            currentDownloadId = downloadId
             require(downloadId > 0) { "معرّف الملف غير صالح" }
             val manager = getSystemService(DownloadManager::class.java)
             descriptor = manager.openDownloadedFile(downloadId)
             renderer = PdfRenderer(descriptor!!)
             require(renderer!!.pageCount > 0) { "ملف PDF لا يحتوي على صفحات" }
-            showPage(0)
+            val savedPage = getSharedPreferences("hamdan_reader", MODE_PRIVATE)
+                .getInt("page_$downloadId", 0)
+            showPage(savedPage.coerceIn(0, renderer!!.pageCount - 1))
         } catch (error: Exception) {
             pageImage.visibility = View.GONE
             pageLabel.text = "تعذر فتح الملف"
@@ -133,8 +159,18 @@ class PdfReaderActivity : Activity() {
             bitmap.eraseColor(Color.WHITE)
             page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
             page.close()
+            val oldBitmap = pageBitmap
+            pageBitmap = bitmap
             pageImage.setImageBitmap(bitmap)
+            oldBitmap?.takeIf { it !== bitmap && !it.isRecycled }?.recycle()
+            zoomScale = 1f
+            pageImage.scaleX = 1f
+            pageImage.scaleY = 1f
             pageIndex = index
+            if (currentDownloadId > 0) {
+                getSharedPreferences("hamdan_reader", MODE_PRIVATE).edit()
+                    .putInt("page_$currentDownloadId", index).apply()
+            }
             pageLabel.text = "صفحة " + (index + 1) + " من " + pdf.pageCount
             previousButton.isEnabled = index > 0
             nextButton.isEnabled = index < pdf.pageCount - 1
@@ -146,6 +182,8 @@ class PdfReaderActivity : Activity() {
     override fun onDestroy() {
         renderer?.close()
         descriptor?.close()
+        pageBitmap?.takeIf { !it.isRecycled }?.recycle()
+        pageBitmap = null
         super.onDestroy()
     }
 
