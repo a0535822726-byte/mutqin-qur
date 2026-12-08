@@ -2,6 +2,7 @@
 package com.hamdan.education
 
 import android.os.Bundle
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.app.DownloadManager
@@ -46,6 +47,17 @@ private data class VerifiedBook(
     val sourceUrl: String,
     val edition: String = ""
 )
+private fun enqueueBookDownload(context: Context, book: VerifiedBook): Long {
+    val fileName = (book.grade + "_" + book.title)
+        .replace(Regex("[^\\p{L}\\p{N} -]"), "")
+        .replace(" ", "_") + ".pdf"
+    val request = DownloadManager.Request(Uri.parse(book.sourceUrl))
+        .setTitle(book.title)
+        .setDescription("تنزيل كتاب همدان لقراءته دون إنترنت")
+        .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+        .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, fileName)
+    return context.getSystemService(DownloadManager::class.java).enqueue(request)
+}
 
 private val verifiedAdenBooks = listOf(
     VerifiedBook("أقرأ وأتعلم – الجزء الأول", "الأول الأساسي", "اللغة العربية", 0, "https://drive.google.com/uc?export=download&id=1thXlqIqKlsG70M4ecu_Zficss4zW-IGr", "طبعة 2017"),
@@ -367,7 +379,8 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                 items(booksForGrade) { book ->
                     Card(
                         modifier = Modifier.fillMaxWidth().clickable {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(book.sourceUrl)))
+                            val downloadId = enqueueBookDownload(context, book)
+                            Toast.makeText(context, "بدأ تنزيل الكتاب (رقم $downloadId). بعد اكتماله افتح تبويب التنزيلات لقراءته داخل التطبيق.", Toast.LENGTH_LONG).show()
                         },
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         shape = RoundedCornerShape(14.dp)
@@ -378,7 +391,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                                 Text("${book.grade} • ${book.subject}" + if (book.pages > 0) " • ${book.pages} صفحة" else "", color = Muted, fontSize = 12.sp)
                                 if (book.edition.isNotBlank()) Text(book.edition, color = Muted, fontSize = 11.sp)
                                 Spacer(Modifier.height(6.dp))
-                                Text("فتح صفحة الكتاب ومصدره", color = Blue, fontSize = 13.sp)
+                                Text("اضغط لتنزيله وقراءته داخل التطبيق", color = Blue, fontSize = 13.sp)
                             }
                             if (book.sourceUrl.contains("drive.google.com/uc?") || book.sourceUrl.substringBefore("?").endsWith(".pdf", ignoreCase = true)) {
                                 IconButton(onClick = {
@@ -421,7 +434,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                     Column(Modifier.padding(16.dp)) {
                         Text("تنبيه حول الملفات", fontWeight = FontWeight.Bold, color = Ink)
                         Spacer(Modifier.height(4.dp))
-                        Text("بعض الكتب متاحة عبر روابط ملفات مباشرة، وأخرى تفتح صفحة المصدر. الكتب غير مضافة للقراءة داخل التطبيق بعد. لم نعثر بعد على نسخ حلول موثقة.", color = Muted, fontSize = 13.sp)
+                        Text("نزّل الكتاب أولاً، ثم افتح تبويب التنزيلات واضغط على الكتاب بعد اكتمال التنزيل لقراءته داخل التطبيق دون إنترنت. لم نعثر بعد على نسخ حلول موثقة.", color = Muted, fontSize = 13.sp)
                     }
                 }
             }
@@ -441,7 +454,8 @@ private fun FavoritesScreen(favoriteUrls: Set<String>, onToggleFavorite: (String
             items(savedBooks) { book ->
                 Card(
                     modifier = Modifier.fillMaxWidth().clickable {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(book.sourceUrl)))
+                        val downloadId = enqueueBookDownload(context, book)
+                            Toast.makeText(context, "بدأ تنزيل الكتاب (رقم $downloadId). بعد اكتماله افتح تبويب التنزيلات لقراءته داخل التطبيق.", Toast.LENGTH_LONG).show()
                     },
                     colors = CardDefaults.cardColors(containerColor = Color.White),
                     shape = RoundedCornerShape(14.dp)
@@ -450,7 +464,7 @@ private fun FavoritesScreen(favoriteUrls: Set<String>, onToggleFavorite: (String
                         Column(Modifier.weight(1f)) {
                             Text(book.title, color = Ink, fontWeight = FontWeight.Bold)
                             Text("${book.grade} • ${book.subject}", color = Muted, fontSize = 12.sp)
-                            Text("فتح صفحة المصدر", color = Blue, fontSize = 13.sp)
+                            Text("تنزيل وقراءة داخل التطبيق", color = Blue, fontSize = 13.sp)
                         }
                         IconButton(onClick = { onToggleFavorite(book.sourceUrl) }) {
                             Icon(Icons.Default.Favorite, contentDescription = "إزالة من المفضلة", tint = Color(0xFFDC2626))
