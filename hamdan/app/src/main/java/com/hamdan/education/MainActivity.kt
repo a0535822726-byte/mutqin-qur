@@ -11,6 +11,10 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.Image
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -269,10 +273,18 @@ fun HamdanApp() {
         "السابع الأساسي", "الثامن الأساسي", "التاسع الأساسي",
         "الأول الثانوي", "الثاني الثانوي", "الثالث الثانوي"
     )
+    var showOpeningScreen by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        delay(2600)
+        showOpeningScreen = false
+    }
     MaterialTheme(colorScheme = lightColorScheme(
         primary = Blue, secondary = Color(0xFFD4A72C),
         background = Color(0xFFF8FAFC), surface = Color.White
     )) {
+        if (showOpeningScreen) {
+            OpeningScreen()
+        } else {
         Scaffold(
             containerColor = Color(0xFFF8FAFC),
             bottomBar = {
@@ -304,6 +316,31 @@ fun HamdanApp() {
                 }
             }
         }
+        }
+    }
+}
+
+@Composable
+private fun OpeningScreen() {
+    Column(
+        modifier = Modifier.fillMaxSize().background(Color(0xFF064E3B)).padding(28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_hamdan_logo),
+            contentDescription = "شعار همدان علي",
+            modifier = Modifier.size(172.dp),
+            contentScale = ContentScale.Fit
+        )
+        Spacer(Modifier.height(28.dp))
+        Text("همدان علي", color = Color(0xFFFFD76A), fontSize = 34.sp, fontWeight = FontWeight.ExtraBold)
+        Spacer(Modifier.height(16.dp))
+        Text("سجل صانع التطبيق", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(8.dp))
+        Text("همدان علي", color = Color(0xFFFFD76A), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(22.dp))
+        Text("مكتبتك المدرسية اليمنية", color = Color(0xFFD1FAE5), fontSize = 15.sp)
     }
 }
 
