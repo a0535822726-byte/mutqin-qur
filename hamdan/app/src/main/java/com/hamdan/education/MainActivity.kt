@@ -434,7 +434,7 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                                 IconButton(onClick = {
                                     val downloadId = enqueueBookDownload(context, book)
                                     Toast.makeText(context, "بدأ تنزيل الكتاب (رقم $downloadId). افتح تبويب التنزيلات بعد اكتماله.", Toast.LENGTH_LONG).show()
-                                }) { {
+                                }) {
                                     Icon(Icons.Default.Download, contentDescription = "تنزيل الكتاب", tint = Blue)
                                 }
                             }
