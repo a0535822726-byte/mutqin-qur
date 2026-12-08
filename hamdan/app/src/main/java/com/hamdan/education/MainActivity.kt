@@ -33,9 +33,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Navy = Color(0xFF172554)
-private val Blue = Color(0xFF2563EB)
-private val Sky = Color(0xFFEFF6FF)
+private val Navy = Color(0xFF064E3B)
+private val Blue = Color(0xFF047857)
+private val Sky = Color(0xFFECFDF5)
 private val Ink = Color(0xFF172033)
 private val Muted = Color(0xFF64748B)
 
@@ -53,7 +53,7 @@ private fun enqueueBookDownload(context: Context, book: VerifiedBook): Long {
         .replace(" ", "_") + ".pdf"
     val request = DownloadManager.Request(Uri.parse(book.sourceUrl))
         .setTitle(book.title)
-        .setDescription("تنزيل كتاب همدان لقراءته دون إنترنت")
+        .setDescription("تنزيل كتاب همدان علي لقراءته دون إنترنت")
         .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
         .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, fileName)
     return context.getSystemService(DownloadManager::class.java).enqueue(request)
@@ -270,7 +270,7 @@ fun HamdanApp() {
         "الأول الثانوي", "الثاني الثانوي", "الثالث الثانوي"
     )
     MaterialTheme(colorScheme = lightColorScheme(
-        primary = Blue, secondary = Color(0xFFF59E0B),
+        primary = Blue, secondary = Color(0xFFD4A72C),
         background = Color(0xFFF8FAFC), surface = Color.White
     )) {
         Scaffold(
@@ -310,8 +310,8 @@ fun HamdanApp() {
 @Composable
 private fun Header() {
     Column(Modifier.fillMaxWidth().background(Navy).padding(horizontal = 20.dp, vertical = 20.dp)) {
-        Text("هَمْدان", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
-        Text("مكتبتك المدرسية اليمنية", color = Color(0xFFBFDBFE), fontSize = 14.sp)
+        Text("همدان علي", color = Color(0xFFFFD76A), fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+        Text("مكتبتك المدرسية اليمنية", color = Color(0xFFD1FAE5), fontSize = 14.sp)
         Spacer(Modifier.height(14.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.Book, contentDescription = null, tint = Color(0xFFFBBF24))
