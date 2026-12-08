@@ -30,8 +30,8 @@ jobs:
           gradle-version: '8.9'
       - name: Build debug APK
         working-directory: hamdan
-        timeout-minutes: 12
-        run: gradle --no-daemon --max-workers=2 --console=plain --stacktrace --warning-mode=all :app:assembleDebug
+        timeout-minutes: 15
+        run: gradle --no-daemon --max-workers=2 --console=plain --stacktrace --info :app:assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
