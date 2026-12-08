@@ -395,16 +395,9 @@ private fun BooksScreen(grades: List<String>, selectedGrade: String?, query: Str
                             }
                             if (book.sourceUrl.contains("drive.google.com/uc?") || book.sourceUrl.substringBefore("?").endsWith(".pdf", ignoreCase = true)) {
                                 IconButton(onClick = {
-                                    val fileName = (("${book.grade}_${book.title}").replace(Regex("[^\\p{L}\\p{N} -]"), "").replace(" ", "_") + ".pdf")
-                                    val request = DownloadManager.Request(Uri.parse(book.sourceUrl))
-                                        .setTitle(book.title)
-                                        .setDescription("تنزيل كتاب همدان")
-                                        .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                                        .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, fileName)
-                                    val manager = context.getSystemService(DownloadManager::class.java)
-                                    manager.enqueue(request)
-                                    Toast.makeText(context, "بدأ طلب تنزيل الكتاب. تحقق من إشعار التنزيلات.", Toast.LENGTH_LONG).show()
-                                }) {
+                                    val downloadId = enqueueBookDownload(context, book)
+                                    Toast.makeText(context, "بدأ تنزيل الكتاب (رقم $downloadId). افتح تبويب التنزيلات بعد اكتماله.", Toast.LENGTH_LONG).show()
+                                }) { {
                                     Icon(Icons.Default.Download, contentDescription = "تنزيل الكتاب", tint = Blue)
                                 }
                             }
