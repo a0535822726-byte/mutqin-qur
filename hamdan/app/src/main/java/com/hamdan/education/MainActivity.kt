@@ -336,7 +336,7 @@ private fun OpeningScreen() {
         Spacer(Modifier.height(28.dp))
         Text("همدان علي", color = Color(0xFFFFD76A), fontSize = 34.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(16.dp))
-        Text("سجل صانع التطبيق", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Text("صانع التطبيق", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(8.dp))
         Text("همدان علي", color = Color(0xFFFFD76A), fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(22.dp))
