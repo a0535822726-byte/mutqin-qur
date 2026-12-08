@@ -1,5 +1,5 @@
 name: Build Hamdan Android APK
-# Retry trigger for Hamdan catalog build
+# Build the Hamdan Android app and publish the debug APK.
 on:
   workflow_dispatch:
   push:
@@ -15,6 +15,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,7 +30,8 @@ jobs:
           gradle-version: '8.9'
       - name: Build debug APK
         working-directory: hamdan
-        run: gradle --no-daemon :app:assembleDebug
+        timeout-minutes: 18
+        run: gradle --no-daemon --console=plain --stacktrace :app:assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
